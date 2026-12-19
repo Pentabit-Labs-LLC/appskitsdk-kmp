@@ -138,6 +138,17 @@ class MyAdsHost(override val application: Application) : AdsHost {
 }
 ```
 
+`AdsHost` is an interface the app implements (the SDK has no ready-made Android host). Besides the members above, these have defaults and are overridden only when needed:
+
+| Member | Default | Use |
+|---|---|---|
+| `isEnabled` | `true` | `false` switches the SDK off for a build or flavour |
+| `isAmazon` | `false` | `true` for an Amazon Appstore build (reads the `AKS_V2_AMZN_*` key) |
+| `remoteConfigRefreshAfterBackgroundSec` | `0` | fetch the config again after this many seconds in the background |
+| `remoteConfigDefaultsResId` | `0` | `R.xml.remote_config_defaults`, so a first launch without internet has a config |
+| `revenueSinks(application, logger)` | empty | your own revenue sinks (AppsFlyer, Adjust, Solar, ...) |
+| `logSink` | `null` | receives every SDK log line, for an in-app log screen |
+
 ### 4.3 Application
 
 ```kotlin
@@ -221,6 +232,63 @@ AdvertisingIdProvider.requestTrackingAuthorization { AdsKitSDK.gatherConsent() }
 ```
 
 Remote Config keys on iOS: `AKS_V2_IOS_DEV` (debug) and `AKS_V2_IOS_LIVE` (release). Publish the same kind of encrypted JSON under them; the key is derived from the app's **bundle id**. Start is local: no network call blocks launch.
+
+### 5.4 The host class on iOS: SDK base host or your own
+
+The iOS engine asks the app the same kind of questions as Android's `AdsHost`, through `IosAdsHost`. You have three ways to provide it.
+
+**A. The SDK's base host, `AdsKitDefaultHost` (recommended).** It already wires AdMob, AppLovin MAX, Pentabit Ads, Google UMP consent, Firebase Remote Config and Analytics, the connection monitor, the IDFA, the loading overlay and the partner revenue sinks. Use it as is:
+
+```swift
+let host = AdsKitDefaultHost(
+    isDebug: isDebugBuild,                    // DEV remote config key, console logging
+    isAdsFree: { Purchases.isPro },           // true for subscribers: no ad is loaded or shown
+    firstScreenKey: "1_SPLASH",               // preloaded first
+    loadingMessage: "Loading ad…",
+    revenueSinks: [],                         // only your own extra sinks; AppsFlyer, Adjust and Solar are built in and switched on by the JSON
+    includeMax: true,                         // false = AdMob only
+    includePentabit: true
+)
+AdsKitSDK.start(host: host)                   // AdsKitSDK.start(host:mode:) takes .live (default) or .test
+```
+
+**B. Subclass the base host** to change a switch or add behaviour; everything you do not override stays as it was:
+
+```swift
+final class MyHost: AdsKitDefaultHost {
+    override var appVersion: String { "1.4.0.0" }                       // up to four numbers, sent to the SDK server
+    override var remoteConfigRefreshAfterBackgroundSec: Int64 { 1800 }  // fetch again after 30 minutes in the background
+    override var logSink: ((String) -> Void)? { { line in MyLog.append(line) } }
+}
+AdsKitSDK.start(host: MyHost(isDebug: isDebugBuild, isAdsFree: { Purchases.isPro }, firstScreenKey: "1_SPLASH"))
+```
+
+**C. Your own host**, by subclassing `IosAdsHost` and supplying each part yourself. Use this only when you need to replace a part (your own consent flow, another analytics sink). Every override is optional and has a safe default, but ads need at least `networks`, `consent` and `remoteConfig`:
+
+```swift
+final class OwnHost: IosAdsHost {
+    override var isDebug: Bool { isDebugBuild }
+    override func isAdsFree() -> Bool { Purchases.isPro }
+    override var firstScreenKey: String? { "1_SPLASH" }
+    override var remoteConfigMinFetchIntervalSec: Int64 { isDebugBuild ? 0 : 3600 }
+
+    override var networks: [IosAdNetwork] { [AdMobNetwork(), MaxNetwork(), PentabitNetwork()] }
+    override var consent: IosConsentSource? { UmpConsent() }                      // or your own IosConsentSource
+    override var remoteConfig: IosRemoteConfigSource? { FirebaseRemoteConfigSource() }
+    override var connectivity: IosConnectivitySource? { ConnectivityMonitor() }
+    override var analyticsSink: AnalyticsSink? { FirebaseAnalyticsSink() }
+    override var advertisingId: IosAdvertisingIdSource? { AdvertisingIdProvider() }
+    override var loadingIndicator: LoadingIndicator { LoadingOverlay(message: "Loading ad…") }
+    override var revenueSinks: [RevenueSink] { [MyAppsFlyerSink()] }               // you supply the partner sinks yourself here
+}
+AdsKitSDK.start(host: OwnHost())
+```
+
+The parts shown (`AdMobNetwork`, `MaxNetwork`, `PentabitNetwork`, `UmpConsent`, `FirebaseRemoteConfigSource`, `ConnectivityMonitor`, `FirebaseAnalyticsSink`, `AdvertisingIdProvider`, `LoadingOverlay`) are the ones the base host uses; each can be swapped for your own implementation of its protocol. With an own host the built-in partner revenue sinks are not added for you: either write the sinks or pick A or B.
+
+Optional members on every iOS host: `isEnabled` (`false` switches the SDK off), `appVersion`, `remoteConfigRefreshAfterBackgroundSec`, `logSink`, and the native-ad hooks `nativeView(...)` / `nativeDesignView(...)` (the base host serves your layouts registered with `AdsKitNativeLayouts`).
+
+In a multiplatform app, Android uses your `AdsHost` (4.2) and iOS uses one of these hosts. The calls in `commonMain` are the same on both.
 
 ---
 
@@ -366,7 +434,7 @@ Paywalls designed in the portal (`type: "aks"`) are drawn by the SDK itself; use
 
 ## 8. Remove ads / subscribers
 
-Android: make `AdsHost.isAdsFree()` return `true` after a purchase or restore. iOS: pass an `adsFree` closure when creating `AdsKitDefaultHost` that returns `true` for subscribers. Every load and show call checks it, so nothing else needs gating.
+Android: make `AdsHost.isAdsFree()` return `true` after a purchase or restore. iOS: pass an `isAdsFree` closure to `AdsKitDefaultHost` (or override `isAdsFree()` in your own host) that returns `true` for subscribers. Every load and show call checks it, so nothing else needs gating.
 
 ## 9. Revenue reporting
 
