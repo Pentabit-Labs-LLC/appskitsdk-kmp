@@ -3,7 +3,7 @@
 Use AppsKit from `commonMain` of a Compose Multiplatform app. One API (`AdsKitCmp`, `NativeAdSlot`, `BannerAdSlot`) works on Android and iOS. On Android it forwards to the Android engine; on iOS it forwards to the iOS engine, and the vendor SDKs (AdMob, AppLovin MAX, UMP, Firebase) are provided by a small Swift pod.
 
 - **Version:** `10.0.4.5`
-- **Targets:** Android (minSdk 24, compileSdk 36+), iOS arm64 and simulator arm64
+- **Targets:** Android (minSdk 24, **compileSdk 37+**), iOS arm64 and simulator arm64
 - **Kotlin:** 2.2 or newer. Compose Multiplatform plugin required.
 
 ---
@@ -151,5 +151,6 @@ Placement keys are a number, an underscore and a name. They must exist in your A
 | iOS link error about duplicate Kotlin symbols | The pod was added without the `CmpBridge` subspec; use `CmpBridge` in a CMP app |
 | iOS launch crash `Library not loaded: @rpath/...` | A dynamic pod must be added to the app target too (3.2) |
 | Swift cannot see `IosAdsHost` or `AdsMode` | `export("com.pentabitlabs.appskit:ads-core:10.0.4.5")` missing from the framework block |
+| Android build fails in `checkAarMetadata`, "requires ... Android APIs 37" | Set `compileSdk = 37` or higher |
 | Android: `NoClassDefFoundError` | A partner library enabled in the JSON is missing from the app |
 | Nothing shows on iOS | Remote Config key `AKS_V2_IOS_*` not published, or the JSON was encrypted for another bundle id |

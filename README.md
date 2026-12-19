@@ -5,7 +5,7 @@ This guide covers everything an Android app needs to use AppsKit SDK v10: Gradle
 The SDK is published as a Maven module with full dependency metadata. Add one dependency and one repository; Firebase, AdMob, AppLovin MAX, Ktor, SQLDelight and the other libraries it needs come along automatically.
 
 - **Version:** `10.0.4.5`
-- **Android:** minSdk 24, compileSdk 36 or higher
+- **Android:** minSdk 24, **compileSdk 37 or higher** (the Compose libraries the SDK uses require it; targetSdk can stay lower)
 - **Ad networks:** Google AdMob (Next Gen SDK), AppLovin MAX, Pentabit Ads
 - **Formats:** app open, interstitial, rewarded, banner, native, icon, paywall
 
@@ -245,6 +245,6 @@ The ad SDKs ship their own consumer ProGuard/R8 rules. The SDK adds no extra rul
 | Symptom | Cause |
 |---|---|
 | `NoClassDefFoundError` at start | A partner library you enabled in the JSON is missing (see 1.4), or the Pentabit repository line is missing (1.1) |
-| Build says `minCompileSdk 36` | Raise `compileSdk` to 36 or higher |
+| Build fails in `checkAarMetadata`: a dependency "requires ... Android APIs 37 or later" | Set `compileSdk = 37` (or higher) in the app module. `targetSdk` and `minSdk` do not change. |
 | No ads, log says no config | Remote Config key not published, or the JSON was encrypted for another package name |
 | Every show returns "no ad" | Placement not enabled in the JSON, nothing loaded yet (call `preload`/`loadInterstitial` earlier), or consent not given |
