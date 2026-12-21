@@ -2,13 +2,13 @@
 
 One guide for every app that gets AppsKit from Maven: **Android-only apps**, **Kotlin / Compose Multiplatform apps (Android + iOS)**, and the **iOS side of a multiplatform app**. Pick your setup in section 1, follow only the sections that name it, then use the ad calls in section 6.
 
-- **Version:** `10.0.4.5`
+- **Version:** `10.0.4.6`
 - **Android:** minSdk 24, **compileSdk 37 or higher** (the Compose libraries the SDK uses require it; targetSdk can stay lower)
 - **iOS (multiplatform apps):** iOS 15.0 or higher, arm64 devices and Apple-silicon simulators
 - **Ad networks:** Google AdMob (Next Gen SDK), AppLovin MAX, Pentabit Ads
 - **Formats:** app open, interstitial, rewarded, banner, native, icon, paywall
 
-Native iOS apps without Kotlin use the CocoaPods guide in the `appskitsdk-ios` repository. Unity games use the package in `appskitsdk-unity`.
+Native iOS apps without Kotlin use the CocoaPods guide in the `appskitsdk-ios-pods` repository. Unity games use the package in `appskitsdk-unity`.
 
 ---
 
@@ -50,7 +50,7 @@ Firebase, AdMob, AppLovin MAX, Ktor, SQLDelight and the other libraries the SDK 
 android { compileSdk = 37 }
 
 dependencies {
-    implementation("com.pentabitlabs.appskit:ads-core:10.0.4.5")
+    implementation("com.pentabitlabs.appskit:ads-core:10.0.4.6")
 }
 ```
 
@@ -64,12 +64,12 @@ kotlin {
         target.binaries.framework {
             baseName = "Shared"
             isStatic = true
-            export("com.pentabitlabs.appskit:ads-core:10.0.4.5")   // Swift must see the SDK's Kotlin interfaces
+            export("com.pentabitlabs.appskit:ads-core:10.0.4.6")   // Swift must see the SDK's Kotlin interfaces
         }
     }
     sourceSets {
         commonMain.dependencies {
-            api("com.pentabitlabs.appskit:ads-kit-cmp:10.0.4.5")    // brings ads-core with it
+            api("com.pentabitlabs.appskit:ads-kit-cmp:10.0.4.6")    // brings ads-core with it
         }
     }
 }
@@ -189,7 +189,7 @@ use_frameworks!            # static is fine
 
 target 'iosApp' do
   pod 'Shared', :path => '../shared'     # your Kotlin framework (Gradle cocoapods plugin or the embedAndSign task)
-  pod 'AdsKitBridge', :git => 'https://github.com/Pentabit-Labs-LLC/appskitsdk-ios.git', :tag => '10.0.4.5',
+  pod 'AdsKitBridge', :git => 'https://github.com/Pentabit-Labs-LLC/appskitsdk-ios-pods.git', :tag => '10.0.4.6',
       :subspecs => ['CmpBridge', 'Pentabit', 'AppsFlyer', 'Adjust', 'Solar']   # keep only the partners you use
   pod 'PentabitAds', :git => 'https://github.com/Pentabit-Labs-LLC/pentabitads.git', :tag => '0.1.0.5'
 end
@@ -199,7 +199,7 @@ end
 
 ### 5.2 Xcode settings
 
-- *Active Compilation Conditions*: add `ADSKIT_IN_SHARED_FRAMEWORK`. If your Kotlin framework is not called `Shared`, set the name the bridge imports to yours.
+- The Kotlin framework must be named `Shared` and be a pod (`kotlin { cocoapods { name = "Shared" } }` generates `Shared.podspec`); the `CmpBridge` subspec compiles against it and sets the build flag itself.
 - `Info.plist`: `GADApplicationIdentifier` (AdMob iOS app id), `NSUserTrackingUsageDescription`, `SKAdNetworkItems` (Google's and AppLovin's lists).
 - Add `GoogleService-Info.plist` (the iOS app of the same Firebase project; its bundle id must equal the app's bundle id).
 - Dynamic frameworks that a pod ships (`AppLovinSDK`, and `AdjustSignature` when Adjust is used) must also be listed in the app target of a hand-written Podfile, or the app closes right after launch with `Library not loaded`:
@@ -458,6 +458,6 @@ Revenue goes to Adjust, AppsFlyer, Solar Engine and Firebase according to the `M
 | Every show returns "no ad" | Placement not enabled in the JSON, nothing loaded yet (call `preload` / `load...` first), or consent not given |
 | iOS link error about duplicate Kotlin symbols | The pod was added without the `CmpBridge` subspec; use `CmpBridge` in a multiplatform app |
 | iOS launch crash `Library not loaded: @rpath/...` | A dynamic pod must also be added to the app target (5.2) |
-| Swift cannot see `IosAdsHost` or `AdsMode` | `export("com.pentabitlabs.appskit:ads-core:10.0.4.5")` is missing from the framework block (3.2) |
+| Swift cannot see `IosAdsHost` or `AdsMode` | `export("com.pentabitlabs.appskit:ads-core:10.0.4.6")` is missing from the framework block (3.2) |
 | iOS link error about the vendor SDKs | Opened the `.xcodeproj` instead of the `.xcworkspace` |
 | Rewarded shows nothing | It was not loaded before showing (section 6) |
