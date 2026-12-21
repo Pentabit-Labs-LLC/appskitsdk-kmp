@@ -1,0 +1,114 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../ads-kit-cmp/10.0.4.7/ads-kit-cmp-10.0.4.7.module",
+    "group": "com.pentabitlabs.appskit",
+    "module": "ads-kit-cmp",
+    "version": "10.0.4.7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.pentabitlabs.appskit",
+          "module": "ads-core",
+          "version": {
+            "requires": "10.0.4.7"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ads-kit-cmp.aar",
+          "url": "ads-kit-cmp-android-10.0.4.7.aar",
+          "size": 25350,
+          "sha512": "87749d8baaf3ea34f0647c0160c9025b8751e4f2da1df04d3eb46e205c327accb57c2660649cb9c3b9d0e9582ecf7af117e56bd90d00ce1900c54ab9ae38ae11",
+          "sha256": "4fc64c12484327d825507779875f24fbc6f3e4d57ed74fdf134ebedceb85fb48",
+          "sha1": "31f2afd53cede172ea485952b60f759cdf461a7e",
+          "md5": "f1e46599903cb9a75a0b7d6ad861ada3"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.pentabitlabs.appskit",
+          "module": "ads-core",
+          "version": {
+            "requires": "10.0.4.7"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ads-kit-cmp.aar",
+          "url": "ads-kit-cmp-android-10.0.4.7.aar",
+          "size": 25350,
+          "sha512": "87749d8baaf3ea34f0647c0160c9025b8751e4f2da1df04d3eb46e205c327accb57c2660649cb9c3b9d0e9582ecf7af117e56bd90d00ce1900c54ab9ae38ae11",
+          "sha256": "4fc64c12484327d825507779875f24fbc6f3e4d57ed74fdf134ebedceb85fb48",
+          "sha1": "31f2afd53cede172ea485952b60f759cdf461a7e",
+          "md5": "f1e46599903cb9a75a0b7d6ad861ada3"
+        }
+      ]
+    }
+  ]
+}
