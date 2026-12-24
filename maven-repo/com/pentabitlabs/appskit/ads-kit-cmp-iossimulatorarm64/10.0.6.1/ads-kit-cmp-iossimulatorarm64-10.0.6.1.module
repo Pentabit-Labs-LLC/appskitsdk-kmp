@@ -1,0 +1,135 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../ads-kit-cmp/10.0.6.1/ads-kit-cmp-10.0.6.1.module",
+    "group": "com.pentabitlabs.appskit",
+    "module": "ads-kit-cmp",
+    "version": "10.0.6.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.pentabitlabs.appskit",
+          "module": "ads-core",
+          "version": {
+            "requires": "10.0.6.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ads-kit-cmp-iosSimulatorArm64Main-10.0.6.1.klib",
+          "url": "ads-kit-cmp-iossimulatorarm64-10.0.6.1.klib",
+          "size": 38377,
+          "sha512": "5ee889157a077070d3941acfc05ff7d6ddb94ba605d65e24c46138b10337b8e7ecd2173ba289f5b7200ef3433c2f3b92c024f7fb9ec54f461f660e139971469d",
+          "sha256": "d6b5e7059739c4480498a062fa66210614045f2092fab31e633dcbcd99440fab",
+          "sha1": "5beededdf38086a5cc1d734d5ddc22ad110c2704",
+          "md5": "b29d42e0233525d098c593f1906566ea"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.pentabitlabs.appskit",
+          "module": "ads-core",
+          "version": {
+            "requires": "10.0.6.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ads-kit-cmp-iossimulatorarm64-10.0.6.1-metadata.jar",
+          "url": "ads-kit-cmp-iossimulatorarm64-10.0.6.1-metadata.jar",
+          "size": 4046,
+          "sha512": "67e5980b1c819caddc55a375d94f6a9ca6045720cc03335fc7856cc53743432de761e1b6321cad212458e13c4c0335cd0100026ee14e4f348c2f06887479e436",
+          "sha256": "575535206df4bf4e4b8dcfea83d3e84371d9bb18485cfb298b901d7f665c0475",
+          "sha1": "e37ae2a6e9a57beb60569eb4cb6d897abe40b1c3",
+          "md5": "374a0ef47055e6b0919d54e049151844"
+        }
+      ]
+    }
+  ]
+}
