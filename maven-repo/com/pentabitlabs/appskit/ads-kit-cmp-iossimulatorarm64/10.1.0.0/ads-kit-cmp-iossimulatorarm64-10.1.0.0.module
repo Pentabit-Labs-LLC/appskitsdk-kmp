@@ -1,0 +1,135 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../ads-kit-cmp/10.1.0.0/ads-kit-cmp-10.1.0.0.module",
+    "group": "com.pentabitlabs.appskit",
+    "module": "ads-kit-cmp",
+    "version": "10.1.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.pentabitlabs.appskit",
+          "module": "ads-core",
+          "version": {
+            "requires": "10.1.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ads-kit-cmp-iosSimulatorArm64Main-10.1.0.0.klib",
+          "url": "ads-kit-cmp-iossimulatorarm64-10.1.0.0.klib",
+          "size": 38697,
+          "sha512": "676c4e026381881e642e50b71abfe44bba39bc9422f1ee74fd7dab456799b2aabd0961d44b7955a2959976c08b8d57330b9c2c3abc81d6f439db94340752a98f",
+          "sha256": "065d2a0bb713bf5355c12da8905adac3c30c44bd13e2f9d73f7d850ccb9bb671",
+          "sha1": "8991163e77c9e10d1c69b03171e9ff37ebeeb4f0",
+          "md5": "e49f8105d0d592127cc11f58cdaf8b6c"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.pentabitlabs.appskit",
+          "module": "ads-core",
+          "version": {
+            "requires": "10.1.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ads-kit-cmp-iossimulatorarm64-10.1.0.0-metadata.jar",
+          "url": "ads-kit-cmp-iossimulatorarm64-10.1.0.0-metadata.jar",
+          "size": 4112,
+          "sha512": "6f3bb4e351d4eb98f6580856beba95c0b650969d040c04309d4dcff4b9b3fcf9c7856764b8602ae9441de99554b4755cb7007d6f8060dd9e62ec759d622f4783",
+          "sha256": "5fed6d01c1f2657c0698dcdd50bdf80d200e54924f9c284a89d2e99da7650733",
+          "sha1": "3925878662f046878b002e43c0857623ffc6dd00",
+          "md5": "d02a6429fee9bf773af938eba9b9ccda"
+        }
+      ]
+    }
+  ]
+}
