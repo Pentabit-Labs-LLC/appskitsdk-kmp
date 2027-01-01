@@ -4,7 +4,7 @@ This guide covers everything an Android app needs to use AppsKit SDK v10: Gradle
 
 The SDK is published as a Maven module with full dependency metadata. Add one dependency and one repository; Firebase, AdMob, AppLovin MAX, Ktor, SQLDelight and the other libraries it needs come along automatically.
 
-- **Version:** `10.1.0.1`
+- **Version:** `10.1.0.2`
 - **Android:** minSdk 24, **compileSdk 37 or higher** (the Compose libraries the SDK uses require it; targetSdk can stay lower)
 - **Ad networks:** Google AdMob (Next Gen SDK), AppLovin MAX, Pentabit Ads
 - **Formats:** app open, interstitial, rewarded, banner, native, icon, paywall
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.pentabitlabs.appskit:ads-core:10.1.0.1")
+    implementation("com.pentabitlabs.appskit:ads-core:10.1.0.2")
     implementation("com.pentabit.billing:pentabit-billing:1.2.1")   // only for the SDK paywall
 }
 ```

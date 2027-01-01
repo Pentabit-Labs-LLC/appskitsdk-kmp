@@ -2,7 +2,7 @@
 
 Use AppsKit from `commonMain` of a Compose Multiplatform app. One API (`AdsKitCmp`, `NativeAdSlot`, `BannerAdSlot`) works on Android and iOS. On Android it forwards to the Android engine; on iOS it forwards to the iOS engine, and the vendor SDKs (AdMob, AppLovin MAX, UMP, Firebase) are provided by a small Swift pod.
 
-- **Version:** `10.1.0.1`
+- **Version:** `10.1.0.2`
 - **Targets:** Android (minSdk 24, **compileSdk 37+**), iOS arm64 and simulator arm64
 - **Kotlin:** 2.2 or newer. Compose Multiplatform plugin required.
 
@@ -36,12 +36,12 @@ kotlin {
         target.binaries.framework {
             baseName = "Shared"
             isStatic = true
-            export("com.pentabitlabs.appskit:ads-core:10.1.0.1")   // Swift must see the SDK's Kotlin interfaces
+            export("com.pentabitlabs.appskit:ads-core:10.1.0.2")   // Swift must see the SDK's Kotlin interfaces
         }
     }
     sourceSets {
         commonMain.dependencies {
-            api("com.pentabitlabs.appskit:ads-kit-cmp:10.1.0.1")    // brings ads-core with it
+            api("com.pentabitlabs.appskit:ads-kit-cmp:10.1.0.2")    // brings ads-core with it
         }
     }
 }
@@ -74,7 +74,7 @@ use_frameworks!            # static is fine
 
 target 'iosApp' do
   pod 'Shared', :path => '../shared'     # your Kotlin framework (Gradle cocoapods plugin or the embedAndSign task)
-  pod 'AdsKitBridge', :git => 'https://github.com/Pentabit-Labs-LLC/appskitsdk-ios-pods.git', :tag => '10.1.0.1',
+  pod 'AdsKitBridge', :git => 'https://github.com/Pentabit-Labs-LLC/appskitsdk-ios-pods.git', :tag => '10.1.0.2',
       :subspecs => ['CmpBridge', 'Pentabit', 'AppsFlyer', 'Adjust', 'Solar']   # keep only the partners you use
   pod 'PentabitAds', :git => 'https://github.com/Pentabit-Labs-LLC/pentabitads.git', :tag => '0.2.0.2'
   pod 'PentabitAnalytics', :git => 'https://github.com/Pentabit-Labs-LLC/pentabitads.git', :tag => 'analytics-0.3.0.1'
@@ -165,7 +165,7 @@ AdsKitCmp.setPlaceholders(Placeholder.entries.map { "${it.ordinal}_${it.key}" })
 |---|---|
 | iOS link error about duplicate Kotlin symbols | The pod was added without the `CmpBridge` subspec; use `CmpBridge` in a CMP app |
 | iOS launch crash `Library not loaded: @rpath/...` | A dynamic pod must be added to the app target too (3.2) |
-| Swift cannot see `IosAdsHost` or `AdsMode` | `export("com.pentabitlabs.appskit:ads-core:10.1.0.1")` missing from the framework block |
+| Swift cannot see `IosAdsHost` or `AdsMode` | `export("com.pentabitlabs.appskit:ads-core:10.1.0.2")` missing from the framework block |
 | Android build fails in `checkAarMetadata`, "requires ... Android APIs 37" | Set `compileSdk = 37` or higher |
 | Android: `NoClassDefFoundError` | A partner library enabled in the JSON is missing from the app |
 | Nothing shows on iOS | Remote Config key `AKS_V2_IOS_*` not published, or the JSON was encrypted for another bundle id |
