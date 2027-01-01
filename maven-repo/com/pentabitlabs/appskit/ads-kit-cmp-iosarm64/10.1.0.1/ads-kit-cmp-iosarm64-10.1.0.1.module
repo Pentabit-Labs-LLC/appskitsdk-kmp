@@ -1,0 +1,135 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../ads-kit-cmp/10.1.0.1/ads-kit-cmp-10.1.0.1.module",
+    "group": "com.pentabitlabs.appskit",
+    "module": "ads-kit-cmp",
+    "version": "10.1.0.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.pentabitlabs.appskit",
+          "module": "ads-core",
+          "version": {
+            "requires": "10.1.0.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ads-kit-cmp-iosArm64Main-10.1.0.1.klib",
+          "url": "ads-kit-cmp-iosarm64-10.1.0.1.klib",
+          "size": 38631,
+          "sha512": "dd6324c77cc9cda1df96479a25f65464a2aeb1893a83a62ffd51ba1809820aa5e4971bbd05580902b3aa10381651a58153a34642a46ff79fe1d999b6c674b7ea",
+          "sha256": "867fcaf65c26a875b64e52ee5053578050b8d8c9f1162fec8c06757571456003",
+          "sha1": "b7ea0069cdf6b6f2d4bde070ba4df637a247a073",
+          "md5": "92852de05f95b528cf32a3f4625046d1"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.pentabitlabs.appskit",
+          "module": "ads-core",
+          "version": {
+            "requires": "10.1.0.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ads-kit-cmp-iosarm64-10.1.0.1-metadata.jar",
+          "url": "ads-kit-cmp-iosarm64-10.1.0.1-metadata.jar",
+          "size": 4112,
+          "sha512": "6f3bb4e351d4eb98f6580856beba95c0b650969d040c04309d4dcff4b9b3fcf9c7856764b8602ae9441de99554b4755cb7007d6f8060dd9e62ec759d622f4783",
+          "sha256": "5fed6d01c1f2657c0698dcdd50bdf80d200e54924f9c284a89d2e99da7650733",
+          "sha1": "3925878662f046878b002e43c0857623ffc6dd00",
+          "md5": "d02a6429fee9bf773af938eba9b9ccda"
+        }
+      ]
+    }
+  ]
+}
