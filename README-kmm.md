@@ -2,9 +2,11 @@
 
 Use AppsKit from `commonMain` of a Compose Multiplatform app. One API (`AdsKitCmp`, `NativeAdSlot`, `BannerAdSlot`) works on Android and iOS. On Android it forwards to the Android engine; on iOS it forwards to the iOS engine, and the vendor SDKs (AdMob, AppLovin MAX, UMP, Firebase) are provided by a small Swift pod.
 
-- **Version:** `10.0.6.1`
+- **Version:** `10.1.0.1`
 - **Targets:** Android (minSdk 24, **compileSdk 37+**), iOS arm64 and simulator arm64
 - **Kotlin:** 2.2 or newer. Compose Multiplatform plugin required.
+
+**Analytics.** Ad, paywall and purchase events are reported to the Pentabit Analytics library, which the SDK starts and keys for you with `SETTINGS.ANALYTICS_KEY` from your config (no key, no reporting). Your own events: `PentabitActions.track(...)`. Nothing else to wire.
 
 ---
 
@@ -19,9 +21,12 @@ dependencyResolutionManagement {
         mavenCentral()
         maven("https://pentabit-labs-llc.github.io/appskitsdk-kmp/maven-repo")   // AppsKit SDK
         maven("https://pentabit-labs-llc.github.io/pentabitads/maven-repo")      // Pentabit ads network
+        maven("https://pentabit-labs-llc.github.io/pentabit-billing/maven-repo") { content { includeGroup("com.pentabit.billing") } }   // billing library, only for the SDK paywall
     }
 }
 ```
+
+Showing a paywall designed in the dashboard (an `aks` paywall) also needs the billing library in the Android app: `implementation("com.pentabit.billing:pentabit-billing:1.2.1")` (the SDK uses it but does not pass it on). An app that never shows such a paywall can leave it out.
 
 ### 1.2 Dependency (`shared/build.gradle.kts`)
 
@@ -31,12 +36,12 @@ kotlin {
         target.binaries.framework {
             baseName = "Shared"
             isStatic = true
-            export("com.pentabitlabs.appskit:ads-core:10.0.6.1")   // Swift must see the SDK's Kotlin interfaces
+            export("com.pentabitlabs.appskit:ads-core:10.1.0.1")   // Swift must see the SDK's Kotlin interfaces
         }
     }
     sourceSets {
         commonMain.dependencies {
-            api("com.pentabitlabs.appskit:ads-kit-cmp:10.0.6.1")    // brings ads-core with it
+            api("com.pentabitlabs.appskit:ads-kit-cmp:10.1.0.1")    // brings ads-core with it
         }
     }
 }
@@ -69,9 +74,10 @@ use_frameworks!            # static is fine
 
 target 'iosApp' do
   pod 'Shared', :path => '../shared'     # your Kotlin framework (Gradle cocoapods plugin or the embedAndSign task)
-  pod 'AdsKitBridge', :git => 'https://github.com/Pentabit-Labs-LLC/appskitsdk-ios.git', :tag => '10.0.6.1',
+  pod 'AdsKitBridge', :git => 'https://github.com/Pentabit-Labs-LLC/appskitsdk-ios-pods.git', :tag => '10.1.0.1',
       :subspecs => ['CmpBridge', 'Pentabit', 'AppsFlyer', 'Adjust', 'Solar']   # keep only the partners you use
-  pod 'PentabitAds', :git => 'https://github.com/Pentabit-Labs-LLC/pentabitads.git', :tag => '0.2.0.0'
+  pod 'PentabitAds', :git => 'https://github.com/Pentabit-Labs-LLC/pentabitads.git', :tag => '0.2.0.2'
+  pod 'PentabitAnalytics', :git => 'https://github.com/Pentabit-Labs-LLC/pentabitads.git', :tag => 'analytics-0.3.0.1'
 end
 ```
 
@@ -125,7 +131,8 @@ Events and purchases:
 ```kotlin
 AdsKitCmp.logScreen(4, "Home")
 AdsKitCmp.logClick(4, "SaveButton")         // also counts the tap; use recordClick() for a tap without an event
-AdsKitCmp.reportPurchase(/* productId, transactionId, price, currency, isSubscription, ... */)
+// transactionId = the store order id (Play "GPA.1234-..."); purchaseToken = the Play purchase token. The server row carries both (purchase_token and order_id).
+AdsKitCmp.reportPurchase(/* productId, transactionId, price, currency, isSubscription, ..., purchaseToken */)
 AdsKitCmp.canShowNative("4_HOME"); AdsKitCmp.canShowBanner("4_HOME_BANNER")
 AdsKitCmp.privacyPolicyUrl(); AdsKitCmp.termsOfUseUrl()
 ```
@@ -135,6 +142,14 @@ Placement keys are a number, an underscore and a name. They must exist in your A
 `AdsGateBannerHost(...)` (common) shows a banner and blocks touches while there is no internet.
 
 ---
+
+### AKS mode and placeholders (optional)
+
+The SDK checks the app's subscription with the SDK server: in a **live** build only when its saved answer has expired, in a **dev** build on every launch, together with the mediation adapters it finds (and their versions) and your placeholders. A debug build is `dev` by default (override `aksMode` in the Android host or the iOS host to decide yourself). From `commonMain`, hand over the placeholders in the format the backend expects, before the SDK starts:
+
+```kotlin
+AdsKitCmp.setPlaceholders(Placeholder.entries.map { "${it.ordinal}_${it.key}" })
+```
 
 ## 5. Differences between the platforms
 
@@ -150,7 +165,7 @@ Placement keys are a number, an underscore and a name. They must exist in your A
 |---|---|
 | iOS link error about duplicate Kotlin symbols | The pod was added without the `CmpBridge` subspec; use `CmpBridge` in a CMP app |
 | iOS launch crash `Library not loaded: @rpath/...` | A dynamic pod must be added to the app target too (3.2) |
-| Swift cannot see `IosAdsHost` or `AdsMode` | `export("com.pentabitlabs.appskit:ads-core:10.0.6.1")` missing from the framework block |
+| Swift cannot see `IosAdsHost` or `AdsMode` | `export("com.pentabitlabs.appskit:ads-core:10.1.0.1")` missing from the framework block |
 | Android build fails in `checkAarMetadata`, "requires ... Android APIs 37" | Set `compileSdk = 37` or higher |
 | Android: `NoClassDefFoundError` | A partner library enabled in the JSON is missing from the app |
 | Nothing shows on iOS | Remote Config key `AKS_V2_IOS_*` not published, or the JSON was encrypted for another bundle id |
